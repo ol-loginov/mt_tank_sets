@@ -25,3 +25,4 @@ https://gitlab.com/wot-public-mods/mods-list
 ```shell
 convert -size 32x17 xc:none -fill white -font "SF-Pro-Bold" -pointsize 12 -gravity center -draw "text 1,0 '1'" 1.png
 ```
+
