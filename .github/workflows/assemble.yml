@@ -94,13 +94,22 @@ jobs:
           name: mod-zip
 
       # Create new release draft - which is not publicly visible and requires manual acceptance
+#      - name: Create Release Draft
+#        id: createDraft
+#        uses: ncipollo/release-action@v1
+#        env:
+#          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#        with:
+#          commit: ${{ github.sha }}
+#          tag: v${{ needs.build.outputs.version }}
+#          draft: true
+#          artifacts: ${{ needs.build.outputs.artifact }}
+
       - name: Create Release Draft
         id: createDraft
-        uses: ncipollo/release-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: softprops/action-gh-release@v3
         with:
-          commit: ${{ github.sha }}
-          tag: v${{ needs.build.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          tag_name: v${{ needs.build.outputs.version }}
           draft: true
-          artifacts: ${{ needs.build.outputs.artifact }}
+          files: ${{ needs.build.outputs.artifact }}
