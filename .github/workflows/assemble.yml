@@ -27,7 +27,7 @@ jobs:
       artifact: ${{ steps.properties.outputs.artifact }}
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
 #    - name: Set up Python 2.7
 #      uses: actions/setup-python@v3
 #      with:
@@ -80,13 +80,13 @@ jobs:
 
       # Check out current repository
       - name: Fetch Sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           show-progress: false
 
       # Download plugin artifact provided by the previous job
       - name: Download Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: mod-zip
 
